@@ -308,66 +308,72 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // --------------------------------------------------------
-    // 2. Custom Cursor
+    // 2. Custom Cursor  (desktop only — skipped on touch devices)
     // --------------------------------------------------------
+    const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
     const cursorDot     = document.querySelector('.cursor-dot');
     const cursorOutline = document.querySelector('.cursor-outline');
     const hoverTargets  = document.querySelectorAll('.hover-target, a');
 
-    let mouseX = 0, mouseY = 0, outlineX = 0, outlineY = 0;
+    if (!isTouchDevice) {
+        let mouseX = 0, mouseY = 0, outlineX = 0, outlineY = 0;
 
-    window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        cursorDot.style.left = `${mouseX}px`;
-        cursorDot.style.top  = `${mouseY}px`;
-    });
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorDot.style.left = `${mouseX}px`;
+            cursorDot.style.top  = `${mouseY}px`;
+        });
 
-    const animateCursor = () => {
-        let distX = mouseX - outlineX;
-        let distY = mouseY - outlineY;
-        outlineX += distX * 0.15;
-        outlineY += distY * 0.15;
-        cursorOutline.style.left = `${outlineX}px`;
-        cursorOutline.style.top  = `${outlineY}px`;
-        requestAnimationFrame(animateCursor);
-    };
-    animateCursor();
+        const animateCursor = () => {
+            let distX = mouseX - outlineX;
+            let distY = mouseY - outlineY;
+            outlineX += distX * 0.15;
+            outlineY += distY * 0.15;
+            cursorOutline.style.left = `${outlineX}px`;
+            cursorOutline.style.top  = `${outlineY}px`;
+            requestAnimationFrame(animateCursor);
+        };
+        animateCursor();
 
-    hoverTargets.forEach(target => {
-        target.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-        target.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-    });
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+            target.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        });
+    }
 
     // --------------------------------------------------------
     // 2b. Scroll Velocity Tracking — cursor stretch feedback
-    //     Runs after cursorDot/cursorOutline are declared above
+    //     (desktop only — skipped on touch devices)
     // --------------------------------------------------------
-    let scrollVelocity = 0;
-    let velRafId       = null;
+    if (!isTouchDevice) {
+        let scrollVelocity = 0;
+        let velRafId       = null;
 
-    lenis.on('scroll', ({ velocity }) => {
-        scrollVelocity = velocity || 0;
+        lenis.on('scroll', ({ velocity }) => {
+            scrollVelocity = velocity || 0;
 
-        // Stretch the cursor dot vertically proportional to scroll speed
-        const stretch = Math.min(Math.abs(scrollVelocity) * 0.006, 1.6);
-        const scaleX  = 1 - stretch * 0.18;
-        const scaleY  = 1 + stretch * 0.55;
-        if (cursorDot) cursorDot.style.transform = `translate(-50%, -50%) scaleX(${scaleX}) scaleY(${scaleY})`;
+            // Stretch the cursor dot vertically proportional to scroll speed
+            const stretch = Math.min(Math.abs(scrollVelocity) * 0.006, 1.6);
+            const scaleX  = 1 - stretch * 0.18;
+            const scaleY  = 1 + stretch * 0.55;
+            if (cursorDot) cursorDot.style.transform = `translate(-50%, -50%) scaleX(${scaleX}) scaleY(${scaleY})`;
 
-        // Slight directional tilt on the cursor outline
-        const tilt = Math.sign(scrollVelocity) * Math.min(Math.abs(scrollVelocity) * 0.8, 12);
-        if (cursorOutline) cursorOutline.style.transform = `translate(-50%, -50%) rotate(${tilt}deg)`;
+            // Slight directional tilt on the cursor outline
+            const tilt = Math.sign(scrollVelocity) * Math.min(Math.abs(scrollVelocity) * 0.8, 12);
+            if (cursorOutline) cursorOutline.style.transform = `translate(-50%, -50%) rotate(${tilt}deg)`;
 
-        // Decay back to neutral 2 frames after scroll stops
-        if (velRafId) cancelAnimationFrame(velRafId);
-        velRafId = requestAnimationFrame(() => {
+            // Decay back to neutral 2 frames after scroll stops
+            if (velRafId) cancelAnimationFrame(velRafId);
             velRafId = requestAnimationFrame(() => {
-                if (cursorDot)     cursorDot.style.transform     = 'translate(-50%, -50%) scaleX(1) scaleY(1)';
-                if (cursorOutline) cursorOutline.style.transform = 'translate(-50%, -50%) rotate(0deg)';
+                velRafId = requestAnimationFrame(() => {
+                    if (cursorDot)     cursorDot.style.transform     = 'translate(-50%, -50%) scaleX(1) scaleY(1)';
+                    if (cursorOutline) cursorOutline.style.transform = 'translate(-50%, -50%) rotate(0deg)';
+                });
             });
         });
-    });
+    }
 
 
     // --------------------------------------------------------

@@ -87,9 +87,10 @@ html {
     /* Hide default cursor for custom one */
     /* Prevent native browser over-scroll bounce — Lenis owns all inertia */
     overscroll-behavior: none;
-    overscroll-behavior-y: none;
     /* Smoother than scroll-behavior:smooth with Lenis in charge */
     scroll-behavior: auto;
+    /* Allow vertical touch scrolling on mobile */
+    touch-action: pan-y;
 }
 
 /* =========================================
@@ -1340,6 +1341,21 @@ textarea.form-input {
    Mobile Responsiveness
    ========================================= */
 @media (max-width: 768px) {
+
+    /* ── Mobile: restore normal cursor & enable touch scrolling ── */
+    html, body {
+        cursor: auto !important;
+        /* Let the browser handle touch scroll natively */
+        touch-action: pan-y !important;
+        /* Relax overscroll so Android doesn't block pull-to-scroll */
+        overscroll-behavior: auto;
+    }
+
+    /* Hide custom cursor elements — irrelevant on touch devices */
+    .cursor-dot,
+    .cursor-outline {
+        display: none !important;
+    }
 
     /* Hide the fixed live-clock on mobile — no clock shown on mobile */
     .live-clock {
