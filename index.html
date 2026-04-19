@@ -1,0 +1,670 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Portfolio</title>
+
+    <!-- Google Fonts: Modern Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════
+         Luxury Brand Reveal Loader
+         ═══════════════════════════════════════════ -->
+    <div id="luxury-loader" aria-hidden="true">
+        <div class="ldr-content">
+            <p class="ldr-eyebrow">PORTFOLIO</p>
+            <h2 class="ldr-name">HAREE</h2>
+            <p class="ldr-tagline">DESIGNER &nbsp;·&nbsp; WEB DEVELOPER</p>
+            <div class="ldr-line-track">
+                <div class="ldr-line-fill" id="ldr-line-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dark Textured Overlay -->
+    <div class="texture-overlay"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress-bar"></div>
+
+    <!-- Parallax Ambient Blobs -->
+    <div class="parallax-blob parallax-blob--purple" id="parallax-blob-1"></div>
+    <div class="parallax-blob parallax-blob--violet" id="parallax-blob-2"></div>
+
+    <!-- Live Clock Top Left -->
+    <div class="live-clock" id="live-clock">
+        <span id="clock-time">00:00:00</span>
+        <span class="clock-date" id="clock-date"></span>
+    </div>
+
+    <!-- Sparks Canvas -->
+    <canvas id="sparks-canvas"></canvas>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+
+        <!-- Navigation (lives inside hero — only visible on first page) -->
+        <nav id="navbar">
+            <div class="mobile-nav-header">
+                <span class="mobile-logo">PORTFOLIO</span>
+                <button class="menu-toggle hover-target" aria-label="Toggle Navigation">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="hover-target home-link">Home</a>
+                <a href="#about" class="hover-target">About</a>
+                <a href="#work" class="hover-target">Projects</a>
+                <a href="#tools" class="hover-target">Tools</a>
+                <a href="#contact" class="hover-target">Contact</a>
+            </div>
+        </nav>
+        <div class="hero-content">
+            <div class="badges-row">
+                <div class="designer-badge">DESIGNER</div>
+                <div class="designer-badge">WEB DEVELOPER</div>
+            </div>
+            <h1 class="split-text">HARIPREM S</h1>
+
+            <!-- Education Qualification -->
+            <div class="hero-edu">
+                <span class="edu-icon">
+                    <!-- Cap icon -->
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10L12 5 2 10l10 5 10-5z" />
+                        <path d="M6 12v5c0 2 2.5 4 6 4s6-2 6-4v-5" />
+                    </svg>
+                </span>
+                <span class="edu-text">B.E. Computer Science &nbsp;·&nbsp; HINDUSTHAN COLLEGE OF ENGINEERING AND
+                    TECHNOLOGY&nbsp;·&nbsp; 2028</span>
+            </div>
+
+            <p class="hero-subtext fade-up">
+                CREATIVE GRAPHIC DESIGNER WITH A PASSION FOR TURNING IDEAS INTO STRIKING VISUAL STORIES.SPECIALIZED
+                IN CRAFTING MODERN, MEMORABLE DESIGNS THAT BLEND AESTHETICS WITH PURPOSE.
+
+
+            </p>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator-wrapper fade-up">
+            <!-- Desktop Mouse -->
+            <div class="scroll-mouse-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+            </div>
+            <!-- Mobile Arrow -->
+            <div class="scroll-arrow-indicator">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e6d8fa" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about reveal-section">
+        <div class="about-statement-wrap">
+            <h2 class="about-label">ABOUT ME</h2>
+            <div class="about-lines-block" id="about-lines">
+                <div class="about-line">
+                    <span class="line-inner">I'M HARIPREM,</span>
+                </div>
+                <div class="about-line">
+                    <span class="line-inner">A PASSIONATE GRAPHIC</span>
+                </div>
+                <div class="about-line about-line--accent">
+                    <span class="line-inner">DESIGNER &amp; WEB DEVELOPER</span>
+                </div>
+                <div class="about-line">
+                    <span class="line-inner">WHO BRINGS IDEAS TO LIFE</span>
+                </div>
+                <div class="about-line about-line--accent">
+                    <span class="line-inner">THROUGH CLEAN VISUALS</span>
+                </div>
+                <div class="about-line about-line--accent">
+                    <span class="line-inner">&amp; DIGITAL EXPERIENCES.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="work" class="work reveal-section">
+        <div class="container">
+            <h2 class="section-title split-text reveal-child">MY PROJECTS</h2>
+            <div class="work-gallery">
+
+                <!-- Brand Identity -->
+                <div class="work-item hover-target">
+                    <div class="work-visual">
+                        <div class="work-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="12,2 22,8 22,16 12,22 2,16 2,8" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linejoin="round" />
+                                <polygon points="12,6 18,9.5 18,14.5 12,18 6,14.5 6,9.5" stroke="currentColor"
+                                    stroke-width="1.2" stroke-linejoin="round" />
+                                <circle cx="12" cy="12" r="2" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <p class="work-explanation">Creative corporate branding and logo packages designed to
+                            establish a unique market presence.</p>
+                    </div>
+                    <h3 class="work-title">Brand Identity</h3>
+                    <p class="work-desc">Corporate Branding &amp; Logos</p>
+                    <div class="project-logos">
+                        <div class="project-logo-badge" title="Adobe Illustrator">
+                            <svg viewBox="0 0 240 234" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#300" />
+                                <path
+                                    d="M96.1 140.2H63.9l-6.8 20.9c-.2.7-.8 1.1-1.5 1H39.4c-.8 0-1.1-.5-.9-1.4l29.6-84.7c.3-.9.6-1.8.9-2.9.4-1.5.5-3 .5-4.6 0-.6.3-.9.8-.9H92c.6 0 .9.2 1 .7l33.4 92.6c.2.8 0 1.2-.8 1.2H109c-.6 0-1-.3-1.2-.9l-11.7-20.9zM70.4 122h20.3c-.5-1.8-1.3-4.2-2.2-7.1-1-2.9-2-6-3-9.3-1.1-3.3-2.1-6.5-3.1-9.7-1-3.2-1.9-6.2-2.7-8.8h-.2c-.7 3.1-1.5 6.2-2.5 9.5-1 3.3-2 6.6-3 9.9s-2 6.2-2.9 8.9l-1.3 6.6H70.4zM136.4 73c0-2.9.9-5.2 2.8-7 1.9-1.8 4.3-2.7 7.3-2.7 3.1 0 5.6.9 7.4 2.7 1.8 1.8 2.7 4.1 2.7 7 0 2.9-.9 5.2-2.7 7-1.8 1.8-4.3 2.7-7.4 2.7-3 0-5.4-.9-7.3-2.7C137.3 78.2 136.4 75.9 136.4 73zm1.8 88.1V98.7c0-.8.4-1.2 1.1-1.2h17.8c.7 0 1.1.4 1.1 1.2v62.4c0 .9-.4 1.3-1.1 1.3h-17.6c-.9 0-1.3-.4-1.3-1.3z"
+                                    fill="#FF9A00" />
+                            </svg>
+                        </div>
+                        <div class="project-logo-badge" title="Adobe Photoshop">
+                            <svg viewBox="0 0 240 234" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#001E36" /><text x="38" y="168"
+                                    font-family="Arial,sans-serif" font-weight="900" font-size="122" fill="#31A8FF"
+                                    letter-spacing="-4">Ps</text>
+                            </svg>
+                        </div>
+                        <div class="project-logo-badge" title="Canva">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="48" fill="#7D2AE7" /><text x="50" y="67" text-anchor="middle"
+                                    font-family="Georgia,serif" font-weight="900" font-size="52" fill="white">C</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typography & Layout -->
+                <div class="work-item hover-target">
+                    <div class="work-visual">
+                        <div class="work-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="4" width="18" height="2.5" rx="1.25" fill="currentColor" />
+                                <rect x="10.5" y="4" width="3" height="16" rx="1.5" fill="currentColor" />
+                                <path d="M6 11h7" stroke="currentColor" stroke-width="1" opacity="0.4"
+                                    stroke-linecap="round" />
+                                <path d="M6 15h5" stroke="currentColor" stroke-width="1" opacity="0.4"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <p class="work-explanation">Bold editorial and magazine layouts utilizing modern typography
+                            and structured grids.</p>
+                    </div>
+                    <h3 class="work-title">Typography &amp; Layout</h3>
+                    <p class="work-desc">Editorial &amp; Magazine Design</p>
+                    <div class="project-logos">
+                        <div class="project-logo-badge" title="Adobe InDesign">
+                            <svg viewBox="0 0 240 234" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#490035" /><text x="30" y="168"
+                                    font-family="Arial,sans-serif" font-weight="900" font-size="122" fill="#FF3366"
+                                    letter-spacing="-4">Id</text>
+                            </svg>
+                        </div>
+                        <div class="project-logo-badge" title="Adobe Illustrator">
+                            <svg viewBox="0 0 240 234" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#300" />
+                                <path
+                                    d="M96.1 140.2H63.9l-6.8 20.9c-.2.7-.8 1.1-1.5 1H39.4c-.8 0-1.1-.5-.9-1.4l29.6-84.7c.3-.9.6-1.8.9-2.9.4-1.5.5-3 .5-4.6 0-.6.3-.9.8-.9H92c.6 0 .9.2 1 .7l33.4 92.6c.2.8 0 1.2-.8 1.2H109c-.6 0-1-.3-1.2-.9l-11.7-20.9zM70.4 122h20.3c-.5-1.8-1.3-4.2-2.2-7.1-1-2.9-2-6-3-9.3-1.1-3.3-2.1-6.5-3.1-9.7-1-3.2-1.9-6.2-2.7-8.8h-.2c-.7 3.1-1.5 6.2-2.5 9.5-1 3.3-2 6.6-3 9.9s-2 6.2-2.9 8.9l-1.3 6.6H70.4zM136.4 73c0-2.9.9-5.2 2.8-7 1.9-1.8 4.3-2.7 7.3-2.7 3.1 0 5.6.9 7.4 2.7 1.8 1.8 2.7 4.1 2.7 7 0 2.9-.9 5.2-2.7 7-1.8 1.8-4.3 2.7-7.4 2.7-3 0-5.4-.9-7.3-2.7C137.3 78.2 136.4 75.9 136.4 73zm1.8 88.1V98.7c0-.8.4-1.2 1.1-1.2h17.8c.7 0 1.1.4 1.1 1.2v62.4c0 .9-.4 1.3-1.1 1.3h-17.6c-.9 0-1.3-.4-1.3-1.3z"
+                                    fill="#FF9A00" />
+                            </svg>
+                        </div>
+                        <div class="project-logo-badge" title="Figma">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100" height="100" rx="18" fill="#1e1e1e" />
+                                <rect x="30" y="15" width="20" height="20" rx="10" fill="#F24E1E" />
+                                <rect x="50" y="15" width="20" height="20" rx="10" fill="#FF7262" />
+                                <rect x="30" y="35" width="20" height="20" rx="0" fill="#A259FF" />
+                                <circle cx="60" cy="45" r="10" fill="#1ABCFE" />
+                                <rect x="30" y="55" width="20" height="20" rx="0 0 10 10" fill="#0ACF83" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Marketing -->
+                <div class="work-item hover-target">
+                    <div class="work-visual">
+                        <div class="work-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 9v6h4l5 5V4L7 9H3z" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linejoin="round" />
+                                <path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                                <path d="M19 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" opacity="0.5" />
+                            </svg>
+                        </div>
+                        <p class="work-explanation">High-performance social media visuals tailored for engaging
+                            modern digital campaigns.</p>
+                    </div>
+                    <h3 class="work-title">Digital Marketing</h3>
+                    <p class="work-desc">Social Media Visuals</p>
+                    <div class="project-logos">
+                        <div class="project-logo-badge" title="Canva">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="48" fill="#7D2AE7" /><text x="50" y="67" text-anchor="middle"
+                                    font-family="Georgia,serif" font-weight="900" font-size="52" fill="white">C</text>
+                            </svg>
+                        </div>
+                        <div class="project-logo-badge" title="Adobe Photoshop">
+                            <svg viewBox="0 0 240 234" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#001E36" /><text x="38" y="168"
+                                    font-family="Arial,sans-serif" font-weight="900" font-size="122" fill="#31A8FF"
+                                    letter-spacing="-4">Ps</text>
+                            </svg>
+                        </div>
+                        <div class="project-logo-badge" title="After Effects">
+                            <svg viewBox="0 0 240 234" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#00005B" /><text x="22" y="168"
+                                    font-family="Arial,sans-serif" font-weight="900" font-size="122" fill="#9999FF"
+                                    letter-spacing="-4">Ae</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Print & Poster -->
+                <div class="work-item hover-target">
+                    <div class="work-visual">
+                        <div class="work-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor"
+                                    stroke-width="1.5" />
+                                <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" opacity="0.7" />
+                                <path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.4"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <p class="work-explanation">Striking print-ready artwork and poster designs that demand
+                            attention in physical spaces.</p>
+                    </div>
+                    <h3 class="work-title">Print &amp; Poster</h3>
+                    <p class="work-desc">Artwork &amp; Merchandising</p>
+                    <div class="project-logos">
+                        <div class="project-logo-badge" title="Adobe Photoshop">
+                            <svg viewBox="0 0 240 234" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#001E36" /><text x="38" y="168"
+                                    font-family="Arial,sans-serif" font-weight="900" font-size="122" fill="#31A8FF"
+                                    letter-spacing="-4">Ps</text>
+                            </svg>
+                        </div>
+                        <div class="project-logo-badge" title="Adobe Illustrator">
+                            <svg viewBox="0 0 240 234" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#300" />
+                                <path
+                                    d="M96.1 140.2H63.9l-6.8 20.9c-.2.7-.8 1.1-1.5 1H39.4c-.8 0-1.1-.5-.9-1.4l29.6-84.7c.3-.9.6-1.8.9-2.9.4-1.5.5-3 .5-4.6 0-.6.3-.9.8-.9H92c.6 0 .9.2 1 .7l33.4 92.6c.2.8 0 1.2-.8 1.2H109c-.6 0-1-.3-1.2-.9l-11.7-20.9zM70.4 122h20.3c-.5-1.8-1.3-4.2-2.2-7.1-1-2.9-2-6-3-9.3-1.1-3.3-2.1-6.5-3.1-9.7-1-3.2-1.9-6.2-2.7-8.8h-.2c-.7 3.1-1.5 6.2-2.5 9.5-1 3.3-2 6.6-3 9.9s-2 6.2-2.9 8.9l-1.3 6.6H70.4zM136.4 73c0-2.9.9-5.2 2.8-7 1.9-1.8 4.3-2.7 7.3-2.7 3.1 0 5.6.9 7.4 2.7 1.8 1.8 2.7 4.1 2.7 7 0 2.9-.9 5.2-2.7 7-1.8 1.8-4.3 2.7-7.4 2.7-3 0-5.4-.9-7.3-2.7C137.3 78.2 136.4 75.9 136.4 73zm1.8 88.1V98.7c0-.8.4-1.2 1.1-1.2h17.8c.7 0 1.1.4 1.1 1.2v62.4c0 .9-.4 1.3-1.1 1.3h-17.6c-.9 0-1.3-.4-1.3-1.3z"
+                                    fill="#FF9A00" />
+                            </svg>
+                        </div>
+                        <div class="project-logo-badge" title="Canva">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="48" fill="#7D2AE7" /><text x="50" y="67" text-anchor="middle"
+                                    font-family="Georgia,serif" font-weight="900" font-size="52" fill="white">C</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UI / UX Aesthetics -->
+                <div class="work-item hover-target">
+                    <div class="work-visual">
+                        <div class="work-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor"
+                                    stroke-width="1.5" />
+                                <path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                                <circle cx="9" cy="10" r="1.5" fill="currentColor" opacity="0.7" />
+                                <path d="M13 8h4M13 11h3" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" opacity="0.6" />
+                            </svg>
+                        </div>
+                        <p class="work-explanation">Premium UI/UX aesthetics for web interfaces and apps clean,
+                            modern, and user-focused.</p>
+                    </div>
+                    <h3 class="work-title">UI / UX Aesthetics</h3>
+                    <p class="work-desc">Web &amp; Interface Styling</p>
+                    <div class="project-logos">
+                        <div class="project-logo-badge" title="Figma">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100" height="100" rx="18" fill="#1e1e1e" />
+                                <rect x="30" y="15" width="20" height="20" rx="10" fill="#F24E1E" />
+                                <rect x="50" y="15" width="20" height="20" rx="10" fill="#FF7262" />
+                                <rect x="30" y="35" width="20" height="20" rx="0" fill="#A259FF" />
+                                <circle cx="60" cy="45" r="10" fill="#1ABCFE" />
+                                <rect x="30" y="55" width="20" height="20" rx="0 0 10 10" fill="#0ACF83" />
+                            </svg>
+                        </div>
+                        <div class="project-logo-badge" title="VS Code">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100" height="100" rx="18" fill="#1a1a2e" />
+                                <path fill="#2a79c6" fill-rule="evenodd"
+                                    d="M70.912 4.988a6.25 6.25 0 0 1 6.245.518l16.597 11.07a6.25 6.25 0 0 1 2.746 5.175v56.498a6.25 6.25 0 0 1-2.746 5.175L77.157 94.494a6.251 6.251 0 0 1-6.245.518l-2.607-1.224-38.842-35.9-.01.009L17.37 68.35a4.166 4.166 0 0 1-5.342-.233l-3.42-3.116a4.166 4.166 0 0 1 0-6.001l10.61-9.666-10.61-9.666a4.166 4.166 0 0 1 0-6.001l3.415-3.109a4.166 4.166 0 0 1 5.342-.234l12.082 10.453.01.009 38.842-35.9 2.613-1.228zM66.667 75.316L31.664 50.065l35.003-25.25v50.5z" />
+                            </svg>
+                        </div>
+                        <div class="project-logo-badge" title="Antigravity AI">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="ag-grad2" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#a78bfa" />
+                                        <stop offset="100%" stop-color="#6d28d9" />
+                                    </radialGradient>
+                                </defs>
+                                <circle cx="50" cy="50" r="46" fill="url(#ag-grad2)" />
+                                <path
+                                    d="M50 14 C50 14 52 38 66 50 C52 62 50 86 50 86 C50 86 48 62 34 50 C48 38 50 14 50 14Z"
+                                    fill="white" opacity="0.95" />
+                                <path
+                                    d="M14 50 C14 50 38 52 50 66 C62 52 86 50 86 50 C86 50 62 48 50 34 C38 48 14 50 14 50Z"
+                                    fill="white" opacity="0.95" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Packaging Design -->
+                <div class="work-item hover-target">
+                    <div class="work-visual">
+                        <div class="work-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 7L12 3 4 7v10l8 4 8-4V7z" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linejoin="round" />
+                                <path d="M12 3v18" stroke="currentColor" stroke-width="1.2" opacity="0.45"
+                                    stroke-dasharray="3 2" />
+                                <path d="M4 7l8 4 8-4" stroke="currentColor" stroke-width="1.2" opacity="0.5" />
+                            </svg>
+                        </div>
+                        <p class="work-explanation">Eye-catching product packaging and label designs that stand out
+                            on shelves and digital storefronts.</p>
+                    </div>
+                    <h3 class="work-title">Packaging Design</h3>
+                    <p class="work-desc">Product Mockups &amp; Labeling</p>
+                    <div class="project-logos">
+                        <div class="project-logo-badge" title="Adobe Illustrator">
+                            <svg viewBox="0 0 240 234" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#300" />
+                                <path
+                                    d="M96.1 140.2H63.9l-6.8 20.9c-.2.7-.8 1.1-1.5 1H39.4c-.8 0-1.1-.5-.9-1.4l29.6-84.7c.3-.9.6-1.8.9-2.9.4-1.5.5-3 .5-4.6 0-.6.3-.9.8-.9H92c.6 0 .9.2 1 .7l33.4 92.6c.2.8 0 1.2-.8 1.2H109c-.6 0-1-.3-1.2-.9l-11.7-20.9zM70.4 122h20.3c-.5-1.8-1.3-4.2-2.2-7.1-1-2.9-2-6-3-9.3-1.1-3.3-2.1-6.5-3.1-9.7-1-3.2-1.9-6.2-2.7-8.8h-.2c-.7 3.1-1.5 6.2-2.5 9.5-1 3.3-2 6.6-3 9.9s-2 6.2-2.9 8.9l-1.3 6.6H70.4zM136.4 73c0-2.9.9-5.2 2.8-7 1.9-1.8 4.3-2.7 7.3-2.7 3.1 0 5.6.9 7.4 2.7 1.8 1.8 2.7 4.1 2.7 7 0 2.9-.9 5.2-2.7 7-1.8 1.8-4.3 2.7-7.4 2.7-3 0-5.4-.9-7.3-2.7C137.3 78.2 136.4 75.9 136.4 73zm1.8 88.1V98.7c0-.8.4-1.2 1.1-1.2h17.8c.7 0 1.1.4 1.1 1.2v62.4c0 .9-.4 1.3-1.1 1.3h-17.6c-.9 0-1.3-.4-1.3-1.3z"
+                                    fill="#FF9A00" />
+                            </svg>
+                        </div>
+                        <div class="project-logo-badge" title="Adobe Photoshop">
+                            <svg viewBox="0 0 240 234" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#001E36" /><text x="38" y="168"
+                                    font-family="Arial,sans-serif" font-weight="900" font-size="122" fill="#31A8FF"
+                                    letter-spacing="-4">Ps</text>
+                            </svg>
+                        </div>
+                        <div class="project-logo-badge" title="Adobe Dimension">
+                            <svg viewBox="0 0 240 234" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#002E3A" /><text x="22" y="168"
+                                    font-family="Arial,sans-serif" font-weight="900" font-size="118" fill="#3FBACC"
+                                    letter-spacing="-4">Dn</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Software & Tools Section -->
+    <section id="tools" class="tools-section reveal-section">
+        <div class="container">
+            <h2 class="section-title split-text reveal-child">TECHNICAL SKILLS</h2>
+            <p class="tools-subtitle reveal-child">Software &amp; platforms I use to bring ideas to life</p>
+            <div class="tools-grid">
+
+                <!-- Adobe Photoshop -->
+                <div class="tool-card hover-target">
+                    <div class="tool-card-inner">
+                        <div class="tool-logo-wrap">
+                            <svg class="tool-logo" viewBox="0 0 240 234" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#001E36" />
+                                <!-- Ps lettermark -->
+                                <text x="38" y="168" font-family="Arial,sans-serif" font-weight="900" font-size="122"
+                                    fill="#31A8FF" letter-spacing="-4">Ps</text>
+                            </svg>
+                        </div>
+                        <div class="tool-label-wrap">
+                            <span class="tool-name">Adobe Photoshop</span>
+                            <span class="tool-category">Photo Editing</span>
+                        </div>
+                    </div>
+                    <div class="tool-glow" style="--glow-color: rgba(49,168,255,0.38);"></div>
+                </div>
+
+                <!-- Adobe Illustrator -->
+                <div class="tool-card hover-target">
+                    <div class="tool-card-inner">
+                        <div class="tool-logo-wrap">
+                            <svg class="tool-logo" viewBox="0 0 240 234" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="234" rx="26" fill="#300">
+                                </rect>
+                                <path
+                                    d="M96.1 140.2H63.9l-6.8 20.9c-.2.7-.8 1.1-1.5 1H39.4c-.8 0-1.1-.5-.9-1.4l29.6-84.7c.3-.9.6-1.8.9-2.9.4-1.5.5-3 .5-4.6 0-.6.3-.9.8-.9H92c.6 0 .9.2 1 .7l33.4 92.6c.2.8 0 1.2-.8 1.2H109c-.6 0-1-.3-1.2-.9l-11.7-20.9zM70.4 122h20.3c-.5-1.8-1.3-4.2-2.2-7.1-1-2.9-2-6-3-9.3-1.1-3.3-2.1-6.5-3.1-9.7-1-3.2-1.9-6.2-2.7-8.8h-.2c-.7 3.1-1.5 6.2-2.5 9.5-1 3.3-2 6.6-3 9.9s-2 6.2-2.9 8.9l-1.3 6.6H70.4zM136.4 73c0-2.9.9-5.2 2.8-7 1.9-1.8 4.3-2.7 7.3-2.7 3.1 0 5.6.9 7.4 2.7 1.8 1.8 2.7 4.1 2.7 7 0 2.9-.9 5.2-2.7 7-1.8 1.8-4.3 2.7-7.4 2.7-3 0-5.4-.9-7.3-2.7C137.3 78.2 136.4 75.9 136.4 73zm1.8 88.1V98.7c0-.8.4-1.2 1.1-1.2h17.8c.7 0 1.1.4 1.1 1.2v62.4c0 .9-.4 1.3-1.1 1.3h-17.6c-.9 0-1.3-.4-1.3-1.3z"
+                                    fill="#FF9A00" />
+                            </svg>
+                        </div>
+                        <div class="tool-label-wrap">
+                            <span class="tool-name">Adobe Illustrator</span>
+                            <span class="tool-category">Vector Design</span>
+                        </div>
+                    </div>
+                    <div class="tool-glow" style="--glow-color: rgba(255,154,0,0.35);"></div>
+                </div>
+
+                <!-- VS Code -->
+                <div class="tool-card hover-target">
+                    <div class="tool-card-inner">
+                        <div class="tool-logo-wrap">
+                            <svg class="tool-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="#2a79c6" fill-rule="evenodd"
+                                    d="M70.912 4.988a6.25 6.25 0 0 1 6.245.518l16.597 11.07a6.25 6.25 0 0 1 2.746 5.175v56.498a6.25 6.25 0 0 1-2.746 5.175L77.157 94.494a6.251 6.251 0 0 1-6.245.518l-2.607-1.224-38.842-35.9-.01.009L17.37 68.35a4.166 4.166 0 0 1-5.342-.233l-3.42-3.116a4.166 4.166 0 0 1 0-6.001l10.61-9.666-10.61-9.666a4.166 4.166 0 0 1 0-6.001l3.415-3.109a4.166 4.166 0 0 1 5.342-.234l12.082 10.453.01.009 38.842-35.9 2.613-1.228zM66.667 75.316L31.664 50.065l35.003-25.25v50.5z" />
+                            </svg>
+                        </div>
+                        <div class="tool-label-wrap">
+                            <span class="tool-name">VS Code</span>
+                            <span class="tool-category">Code Editor</span>
+                        </div>
+                    </div>
+                    <div class="tool-glow" style="--glow-color: rgba(42,121,198,0.4);"></div>
+                </div>
+
+                <!-- Google Antigravity (AI) -->
+                <div class="tool-card hover-target">
+                    <div class="tool-card-inner">
+                        <div class="tool-logo-wrap">
+                            <svg class="tool-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Stylised ✦ star / spark icon for Antigravity AI -->
+                                <defs>
+                                    <radialGradient id="ag-grad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#a78bfa" />
+                                        <stop offset="100%" stop-color="#6d28d9" />
+                                    </radialGradient>
+                                </defs>
+                                <circle cx="50" cy="50" r="46" fill="url(#ag-grad)" />
+                                <!-- Four-petal star spark -->
+                                <path
+                                    d="M50 14 C50 14 52 38 66 50 C52 62 50 86 50 86 C50 86 48 62 34 50 C48 38 50 14 50 14Z"
+                                    fill="white" opacity="0.95" />
+                                <path
+                                    d="M14 50 C14 50 38 52 50 66 C62 52 86 50 86 50 C86 50 62 48 50 34 C38 48 14 50 14 50Z"
+                                    fill="white" opacity="0.95" />
+                            </svg>
+                        </div>
+                        <div class="tool-label-wrap">
+                            <span class="tool-name">Google Antigravity</span>
+                            <span class="tool-category">AI Assistant</span>
+                        </div>
+                    </div>
+                    <div class="tool-glow" style="--glow-color: rgba(139,92,246,0.4);"></div>
+                </div>
+
+                <!-- Canva -->
+                <div class="tool-card hover-target">
+                    <div class="tool-card-inner">
+                        <div class="tool-logo-wrap">
+                            <svg class="tool-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="48" fill="#7D2AE7" />
+                                <text x="50" y="67" text-anchor="middle" font-family="Georgia,serif" font-weight="900"
+                                    font-size="52" fill="white">C</text>
+                            </svg>
+                        </div>
+                        <div class="tool-label-wrap">
+                            <span class="tool-name">Canva</span>
+                            <span class="tool-category">Graphic Design</span>
+                        </div>
+                    </div>
+                    <div class="tool-glow" style="--glow-color: rgba(125,42,231,0.4);"></div>
+                </div>
+
+                <!-- Figma -->
+                <div class="tool-card hover-target">
+                    <div class="tool-card-inner">
+                        <div class="tool-logo-wrap">
+                            <svg class="tool-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100" height="100" rx="18" fill="#1e1e1e" />
+                                <!-- Figma icon approximation -->
+                                <rect x="30" y="15" width="20" height="20" rx="10" fill="#F24E1E" />
+                                <rect x="50" y="15" width="20" height="20" rx="10" fill="#FF7262" />
+                                <rect x="30" y="35" width="20" height="20" rx="0" fill="#A259FF" />
+                                <circle cx="60" cy="45" r="10" fill="#1ABCFE" />
+                                <rect x="30" y="55" width="20" height="20" rx="0 0 10 10" fill="#0ACF83" />
+                            </svg>
+                        </div>
+                        <div class="tool-label-wrap">
+                            <span class="tool-name">Figma</span>
+                            <span class="tool-category">UI/UX Design</span>
+                        </div>
+                    </div>
+                    <div class="tool-glow" style="--glow-color: rgba(162,89,255,0.4);"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <section id="contact" class="footer">
+
+        <div class="contact-inner">
+
+            <!-- Left: Bold heading -->
+            <div class="contact-left">
+                <h2 class="contact-heading hover-target">
+                    LET'S<br>TALK<br>TOGETHER
+                </h2>
+                <p class="contact-tagline">Have a project in mind?<br>Drop me a message.</p>
+            </div>
+
+            <!-- Right: Form -->
+            <div class="contact-right">
+                <div class="contact-form-container">
+                    <form class="contact-form" id="contact-form">
+                        <div class="input-group">
+                            <input type="text" id="form-name" class="form-input hover-target" placeholder="Your Name"
+                                required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="form-email" class="form-input hover-target" placeholder="Your Email"
+                                required>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="form-message" class="form-input hover-target" rows="5"
+                                placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn hover-target" id="submit-btn">
+                            <span class="btn-text">SEND MESSAGE</span>
+                            <span class="btn-spinner" aria-hidden="true"></span>
+                        </button>
+                    </form>
+                    <!-- Status Banner -->
+                    <div class="form-status" id="form-status" aria-live="polite"></div>
+
+                    <!-- Social Links — centered below Send button -->
+                    <div class="contact-socials">
+                        <!-- Twitter / X -->
+                        <a href="https://x.com/1MbLcWiJ3M81460" class="contact-social-link hover-target">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                            <span>Twitter</span>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="http://www.linkedin.com/in/hari-prem-61182b336?utm_source=share_via&utm_content=profit&utm_medium=member_android"
+                            class="contact-social-link hover-target">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <!-- GitHub -->
+                        <a href="http://github.com/720724104060-wq" class="contact-social-link hover-target">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </section>
+
+    <!-- Dependencies -->
+    <!-- Three.js for 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+    <!-- GSAP for Hyper Text Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis for Smooth Scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <!-- Firebase SDK (Firestore) -->
+    <script type="module" src="firebase.js"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
